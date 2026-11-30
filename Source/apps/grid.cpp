@@ -8,12 +8,12 @@
 
 int main() {
 
-    std::string meshName = "Box";
+    std::string meshName = "Cube";
 
     // Mesh configuration
     MeshConfig config{
-        2.0, 1.0, 1.0,
-        200, 3, 3
+        2.0, 2.0, 2.0,
+        61, 61, 61
     };
 
     // Generate mesh
