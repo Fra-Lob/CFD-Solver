@@ -7,5 +7,9 @@
 # Other generated executables
 *.exe
 
+# Outputs
+*.vtu
+*.csv
+
 # Editor
 .vscode/
