@@ -234,7 +234,7 @@ SimulationConfig CaseReader::read(const std::string& filename, std::size_t cellC
     return read(filename, cellCount, output);
 }
 
-// Reader (output config update )
+// Reader (output config update)
 SimulationConfig CaseReader::read(const std::string&  filename,
                                         std::size_t   cellCount,
                                         OutputConfig& output) {
@@ -246,7 +246,10 @@ SimulationConfig CaseReader::read(const std::string&  filename,
     }
 }
 
-// MAIN READER
+// ====================================================================================== //
+//                                       MAIN READER
+// ====================================================================================== //
+
 SimulationConfig CaseReader::readImpl(const std::string&  filename,
                                             std::size_t   cellCount,
                                             OutputConfig& output) {
@@ -302,13 +305,32 @@ SimulationConfig CaseReader::readImpl(const std::string&  filename,
         output.fileName = values.at("name");
         config.type = values.at("type");
         config.meshFile = values.at("mesh");
+
+        // Time related
         config.timeStep = parseDouble(values.at("dt"));
         config.timeSteps = parseSize(values.at("timesteps"));
-        config.tolerance = parseDouble(values.at("tolerance"));
-        config.maxIterations = parseSize(values.at("maxIterations"));
-        config.density = values.count("density")
-            ? parseDouble(values.at("density"))
-            : 1.0;
+
+        // Solver related
+        config.inTolerance = values.count("inner tolerance") ?
+            parseDouble(values.at("inner tolerance")) : 
+            parseDouble(values.at("tolerance"));
+        config.outTolerance = values.count("outer tolerance") ?
+            parseDouble(values.at("outer tolerance")) : 
+            parseDouble(values.at("tolerance"));
+        config.maxInIterations = values.count("max inner iterations") ?
+            parseDouble(values.at("max inner iterations")) : 
+            parseDouble(values.at("maxIterations"));
+        config.maxOutIterations = values.count("max outer iterations") ?
+            parseDouble(values.at("max outer iterations")) : 
+            parseDouble(values.at("maxIterations"));
+
+        config.setConvectionScheme(values.at("convection scheme"));
+        config.setConvectionScheme(values.count("convection scheme") ?
+            values.at("convection scheme") : "Upwind");
+
+        // Physics (default density = 1)
+        config.density = values.count("density") ? 
+            parseDouble(values.at("density")) : 1.0;
         // ------------------------------------------------------------- //
         //                    Output Configuration                       //
         // ------------------------------------------------------------- //

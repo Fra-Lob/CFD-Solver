@@ -3,7 +3,8 @@
 #include <mesh/Mesh.hpp>
 #include <utils/Math.hpp>
 
-#include <cstddef>
+#include <algorithm>
+#include <map>
 
 enum class CartesianPatch : std::size_t {
     XMin = 0,

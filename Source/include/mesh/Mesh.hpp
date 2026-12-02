@@ -4,10 +4,9 @@
 #include <mesh/Faces.hpp>
 #include <mesh/Cells.hpp>
 
-#include <array>
-
 class Mesh {
-    std::array<double, 3> domain{};
+    std::array<double, 3> domain_{};
+    double volume_ = 0;
 
 public:
 // ====================================================================//
@@ -21,11 +20,16 @@ public:
 //                          Getters & Setters                          //
 // ====================================================================//
     void setDomain(double dim1, double dim2, double dim3) {
-        domain = {dim1, dim2, dim3};
+        domain_ = {dim1, dim2, dim3};
+        volume_ = dim1 * dim2 * dim3;
     }
 
-    std::array<double, 3> getDomain() const {
-        return domain;
+    const std::array<double, 3>& getDomain() const {
+        return domain_;
+    }
+
+    double getVolume() const {
+        return volume_;
     }
 
 };

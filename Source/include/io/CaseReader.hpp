@@ -2,10 +2,6 @@
 
 #include <io/SimulationConfig.hpp>
 #include <io/OutputConfig.hpp>
-#include <mesh/Mesh.hpp>
-
-#include <cstddef>
-#include <string>
 
 class CaseReader {
 public:

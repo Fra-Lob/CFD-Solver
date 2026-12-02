@@ -30,6 +30,10 @@ public:
         b_(row) += value;
     }
 
+    void setRHS(Eigen::VectorXd b) {
+        b_ = b;
+    }
+
     void finalize() {
         A_.setFromTriplets(triplets_.begin(), triplets_.end());
         A_.makeCompressed();

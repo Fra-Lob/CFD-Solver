@@ -1,13 +1,12 @@
 #pragma once
 
-#include <array>
 #include <physics/BoundaryConditions.hpp>
 
 #include <algorithm>
-#include <cstddef>
 #include <string>
 #include <utility>
 #include <vector>
+#include <array>
 
 class VectorField {
 private:

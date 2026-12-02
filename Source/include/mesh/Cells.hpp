@@ -3,7 +3,6 @@
 
 #include <array>
 #include <cmath>
-#include <cstddef>
 #include <stdexcept>
 #include <vector>
   
@@ -113,14 +112,14 @@ public:
         return nz_;
     }
 
-    std::array<std::size_t, 8> getNodes(std::size_t cellId) const {
+    const std::array<std::size_t, 8>& getNodes(std::size_t cellId) const {
         if (cellId >= nodes_.size()) {
             throw std::out_of_range("cellId out of range");
         }
         return nodes_[cellId];
     }
 
-    std::array<std::size_t, 6> getFaces(std::size_t cellId) const {
+    const std::array<std::size_t, 6>& getFaces(std::size_t cellId) const {
         if (cellId >= faces_.size()) {
             throw std::out_of_range("cellId out of range");
         }

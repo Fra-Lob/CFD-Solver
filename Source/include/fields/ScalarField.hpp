@@ -1,10 +1,9 @@
 #pragma once
 
-#include <array>
 #include <physics/BoundaryConditions.hpp>
 
+#include <array>
 #include <algorithm>
-#include <cstddef>
 #include <string>
 #include <utility>
 #include <vector>

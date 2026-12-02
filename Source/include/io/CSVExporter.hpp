@@ -2,7 +2,6 @@
 
 #include <io/SimulationConfig.hpp>
 #include <io/OutputConfig.hpp>
-#include <mesh/Mesh.hpp>
 
 class CSVExporter {
 public:

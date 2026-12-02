@@ -1,8 +1,5 @@
 #include <mesh/MeshBuilder.hpp>
 
-#include <algorithm>
-#include <cmath>
-
 void MeshBuilder::computeBoundaryPatch(Mesh& mesh) {
     const auto [Lx, Ly, Lz] = mesh.getDomain();
     const auto tolerance = constants::TINY *

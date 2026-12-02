@@ -26,8 +26,12 @@ void testCaseReader()
              << "initial values = 300.0, 150.0\n"
              << "dt = 0.1\n"
              << "timesteps = 0\n"
-             << "tolerance = 1e-10\n"
-             << "maxIterations = 10000\n"
+             << "inner tolerance = 1e-10\n"
+             << "outer tolerance = 1e-8\n"
+             << "max inner iterations = 10000\n"
+             << "max outer iterations = 12\n"
+             << "convection scheme = Linear Upwind\n"
+             << "initial velocity = 0.0, 0.0, 0.0\n"
              << "xmin\n"
              << "type = Dirichlet, Neumann\n"
              << "value = 100.0, 0.0\n"
@@ -60,8 +64,16 @@ void testCaseReader()
                 "Scalar field initial-value initialization");
         require(config.timeSteps == 0, "Case reader steady-state timestep count");
         require(approx(config.timeStep, 0.1), "Case reader timestep size");
-        require(approx(config.tolerance, 1e-10), "Case reader solver tolerance");
-        require(config.maxIterations == 10000, "Case reader maximum iterations");
+        require(approx(config.inTolerance, 1e-10), "Case reader inner tolerance");
+        require(approx(config.outTolerance, 1e-8), "Case reader outer tolerance");
+        require(config.maxInIterations == 10000, "Case reader maximum inner iterations");
+        require(config.maxOutIterations == 12, "Case reader maximum outer iterations");
+        require(config.convectionScheme == ConvectionScheme::LinearUpwind,
+                "Case reader convection scheme");
+        require(approx(config.velocity.getValueX(0), 0.0) &&
+                approx(config.velocity.getValueY(0), 0.0) &&
+                approx(config.velocity.getValueZ(0), 0.0),
+                "Case reader initial velocity");
         require(output.writeVtk, "Case reader VTK output flag");
         require(output.vtkInterval == 2, "Case reader VTK output interval");
         require(output.writeCsv, "Case reader CSV output flag");
@@ -91,8 +103,12 @@ void testCaseReader()
                  << "density = 2.0\n"
                  << "dt = 0.25\n"
                  << "timesteps = 3\n"
-                 << "tolerance = 1e-10\n"
-                 << "maxIterations = 100\n";
+                 << "inner tolerance = 1e-10\n"
+                 << "outer tolerance = 1e-8\n"
+                 << "max inner iterations = 100\n"
+                 << "max outer iterations = 5\n"
+                 << "convection scheme = Upwind\n"
+                 << "initial velocity = 0.0, 0.0, 0.0\n";
         }
         OutputConfig transientOutput;
         const auto transientConfig = CaseReader::read(transientPath, 12, transientOutput);
@@ -102,6 +118,8 @@ void testCaseReader()
                 "Case reader transient timestep size");
         require(approx(transientConfig.density, 2.0),
                 "Case reader transient density");
+        require(transientConfig.maxOutIterations == 5,
+                "Case reader transient outer-iteration limit");
         require(!transientOutput.writeVtk && !transientOutput.writeCsv,
                 "Case reader defaults output flags to disabled");
         std::filesystem::remove(transientPath);

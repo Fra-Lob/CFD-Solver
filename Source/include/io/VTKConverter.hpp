@@ -1,10 +1,6 @@
 #pragma once
 
-#include <mesh/Mesh.hpp>
 #include <io/SimulationConfig.hpp>
-
-#include <string>
-#include <vector>
 
 struct CellScalarData {
     std::string name;
