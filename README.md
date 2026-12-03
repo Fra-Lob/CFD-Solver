@@ -14,6 +14,8 @@ meshes. The current implementation supports:
 This is not yet a Navier–Stokes solver. Velocity is an input field, currently
 uniform over the mesh; the solver does not compute velocity or pressure.
 
+Work is in progress...
+
 ## Contents
 
 - [Requirements and build](#requirements-and-build)
