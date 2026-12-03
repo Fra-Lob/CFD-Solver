@@ -488,7 +488,7 @@ void CSVExporter::write(
     for (std::size_t lineIndex = 0; lineIndex < output.csvLines.size(); ++lineIndex) {
         const auto& line = output.csvLines[lineIndex];
         const auto filename =
-            "line" + std::to_string(lineIndex + 1) + suffix + ".csv";
+            output.fileName + "Line" + std::to_string(lineIndex + 1) + suffix + ".csv";
         std::ofstream file(filename);
         if (!file) {
             throw std::runtime_error("CSVExporter: cannot open file '" + filename + "'");
